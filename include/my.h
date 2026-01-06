@@ -22,6 +22,11 @@
 typedef struct info_s {
     unsigned long uptime;
     double loadavg[3];
+    int total_tasks;
+    int running_tasks;
+    int sleeping_tasks;
+    int stopped_tasks;
+    int zombie_tasks;
 } info_t;
 
 int my_top(void);
@@ -31,6 +36,7 @@ int frame_flag(void);
 int usage(void);
 int read_uptime(unsigned long *uptime);
 int read_loadavg(double loadavg[3]);
+int read_tasks(info_t *info);
 int count_user(void);
 void format_uptime(unsigned long uptime, char *buffer);
 
