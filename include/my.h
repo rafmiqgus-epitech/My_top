@@ -16,11 +16,16 @@
     #define ERROR_CODE 84
     #define SUCCESS_CODE 0
 
+typedef struct info_s {
+    unsigned long uptime;
+} info_t;
+
 int my_top(void);
 int username_flag(void);
 int delay_flag(void);
 int frame_flag(void);
 int usage(void);
+int read_uptime(unsigned long *uptime);
 
 int my_putchar(char c);
 int my_isneg(int nb);
