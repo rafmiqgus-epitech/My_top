@@ -14,6 +14,8 @@
     #include <dirent.h>
     #include <ncurses.h>
     #include <time.h>
+    #include <utmp.h>
+    #include <fcntl.h>
     #define ERROR_CODE 84
     #define SUCCESS_CODE 0
 
@@ -29,6 +31,7 @@ int frame_flag(void);
 int usage(void);
 int read_uptime(unsigned long *uptime);
 int read_loadavg(double loadavg[3]);
+int count_user(void);
 void format_uptime(unsigned long uptime, char *buffer);
 
 int my_putchar(char c);

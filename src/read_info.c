@@ -43,3 +43,21 @@ int read_loadavg(double loadavg[3])
     fclose(file);
     return SUCCESS_CODE;
 }
+
+int count_user(void)
+{
+    struct utmp entry;
+    int user_count = 0;
+    int fd = open("/var/run/utmp", O_RDONLY);
+
+    if (fd == -1) {
+        return 0;
+    }
+    while (read(fd, &entry, sizeof(entry)) == sizeof(entry)) {
+        if (entry.ut_type == USER_PROCESS) {
+            user_count++;
+        }
+    }
+    close(fd);
+    return user_count;
+}
