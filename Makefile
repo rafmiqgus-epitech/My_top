@@ -13,7 +13,8 @@ SRCS = src/main.c \
 	   src/my_top.c \
 	   src/frame.c \
 	   src/delay.c \
-	   src/username.c
+	   src/username.c \
+	   src/read_info.c
 
 OBJS = $(SRCS:.c=.o)
 

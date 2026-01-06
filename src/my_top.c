@@ -7,23 +7,22 @@
 
 #include "my.h"
 
-int read_uptime(unsigned long *uptime)
+void format_uptime(unsigned long uptime, char *buffer)
 {
-    double uptime_float;
-    FILE *file = fopen("/proc/uptime", "r");
+    unsigned long days = uptime / 86400;
+    unsigned long hours = (uptime % 86400) / 3600;
+    unsigned long minutes = (uptime % 3600) / 60;
 
-    if (file == NULL) {
-        my_perror("Error opening /proc/uptime");
-        return ERROR_CODE;
+    if (days > 0) {
+        if (hours > 0)
+            sprintf(buffer, "up %lu days, %lu:%02lu", days, hours, minutes);
+        else
+            sprintf(buffer, "up %lu days, %lu min", days, minutes);
+    } else if (hours > 0) {
+        sprintf(buffer, "up %lu:%02lu", hours, minutes);
+    } else {
+        sprintf(buffer, "up %lu min", minutes);
     }
-    if (fscanf(file, "%lf", &uptime_float) != 1) {
-        my_perror("Error reading uptime");
-        fclose(file);
-        return ERROR_CODE;
-    }
-    *uptime = (unsigned long)(uptime_float);
-    fclose(file);
-    return SUCCESS_CODE;
 }
 
 static void init_ncurses(void)
@@ -37,9 +36,21 @@ static void init_ncurses(void)
 
 static int display_info(info_t *info)
 {
+    char uptime_str[128];
+    time_t now;
+    struct tm *timeinfo;
+
+    time(&now);
+    timeinfo = localtime(&now);
     if (read_uptime(&info->uptime) == ERROR_CODE)
         return ERROR_CODE;
-    mvprintw(0, 0, "Uptime: %lu seconds", info->uptime);
+    format_uptime(info->uptime, uptime_str);
+    mvprintw(0, 0, "top - %02d:%02d:%02d %s,",
+        timeinfo->tm_hour, timeinfo->tm_min, timeinfo->tm_sec, uptime_str);
+    if (read_loadavg(info->loadavg) == ERROR_CODE)
+        return ERROR_CODE;
+    mvprintw(0, 25, "load average: %.2f, %.2f, %.2f,",
+        info->loadavg[0], info->loadavg[1], info->loadavg[2]);
     refresh();
     return SUCCESS_CODE;
 }

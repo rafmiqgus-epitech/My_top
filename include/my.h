@@ -13,11 +13,13 @@
     #include <string.h>
     #include <dirent.h>
     #include <ncurses.h>
+    #include <time.h>
     #define ERROR_CODE 84
     #define SUCCESS_CODE 0
 
 typedef struct info_s {
     unsigned long uptime;
+    double loadavg[3];
 } info_t;
 
 int my_top(void);
@@ -26,6 +28,8 @@ int delay_flag(void);
 int frame_flag(void);
 int usage(void);
 int read_uptime(unsigned long *uptime);
+int read_loadavg(double loadavg[3]);
+void format_uptime(unsigned long uptime, char *buffer);
 
 int my_putchar(char c);
 int my_isneg(int nb);
