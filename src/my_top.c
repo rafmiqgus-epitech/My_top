@@ -31,6 +31,7 @@ static void init_ncurses(void)
     cbreak();
     noecho();
     curs_set(0);
+    mousemask(0, NULL);
     timeout(3000);
 }
 
@@ -95,21 +96,31 @@ static int display_info(info_t *info)
     return SUCCESS_CODE;
 }
 
+static int handle_refresh(info_t *info)
+{
+    erase();
+    if (display_info(info) == ERROR_CODE) {
+        endwin();
+        return ERROR_CODE;
+    }
+    return SUCCESS_CODE;
+}
+
 int my_top(void)
 {
     info_t info = {0};
     int ch;
 
     init_ncurses();
+    if (handle_refresh(&info) == ERROR_CODE)
+        return ERROR_CODE;
     while (1) {
-        erase();
-        if (display_info(&info) == ERROR_CODE) {
-            endwin();
-            return ERROR_CODE;
-        }
         ch = getch();
         if (ch == 'q' || ch == 'Q')
             break;
+        if ((ch == ERR || ch == KEY_RESIZE) &&
+            handle_refresh(&info) == ERROR_CODE)
+            return ERROR_CODE;
     }
     endwin();
     return SUCCESS_CODE;
