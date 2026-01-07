@@ -51,9 +51,18 @@ static void display_tasks(info_t *info)
         info->stopped_tasks, info->zombie_tasks);
 }
 
-static int display_info(info_t *info)
+static void display_cpu(info_t *info)
 {
-    char uptime_str[128];
+    mvprintw(2, 0, "%%Cpu(s): %.1f us, %.1f sy, %.1f ni, %.1f id, "
+        "%.1f wa, %.1f hi, %.1f si, %.1f st",
+        info->cpu_user_percent, info->cpu_system_percent,
+        info->cpu_nice_percent, info->cpu_idle_percent,
+        info->cpu_iowait_percent, info->cpu_irq_percent,
+        info->cpu_softirq_percent, info->cpu_steal_percent);
+}
+
+static int read_and_display_system(info_t *info, char *uptime_str)
+{
     time_t now;
     struct tm *timeinfo;
 
@@ -68,6 +77,20 @@ static int display_info(info_t *info)
     if (read_tasks(info) == ERROR_CODE)
         return ERROR_CODE;
     display_tasks(info);
+    return SUCCESS_CODE;
+}
+
+static int display_info(info_t *info)
+{
+    char uptime_str[128];
+
+    if (read_and_display_system(info, uptime_str) == ERROR_CODE)
+        return ERROR_CODE;
+    if (read_stats(&info->curr_cpu_stats) == ERROR_CODE)
+        return ERROR_CODE;
+    calculate_cpu_percent(info);
+    info->prev_cpu_stats = info->curr_cpu_stats;
+    display_cpu(info);
     refresh();
     return SUCCESS_CODE;
 }

@@ -19,6 +19,17 @@
     #define ERROR_CODE 84
     #define SUCCESS_CODE 0
 
+typedef struct cpu_stats_s {
+    unsigned long user;
+    unsigned long nice;
+    unsigned long system;
+    unsigned long idle;
+    unsigned long iowait;
+    unsigned long irq;
+    unsigned long softirq;
+    unsigned long steal;
+} cpu_stats_t;
+
 typedef struct info_s {
     unsigned long uptime;
     double loadavg[3];
@@ -27,6 +38,16 @@ typedef struct info_s {
     int sleeping_tasks;
     int stopped_tasks;
     int zombie_tasks;
+    cpu_stats_t prev_cpu_stats;
+    cpu_stats_t curr_cpu_stats;
+    float cpu_user_percent;
+    float cpu_system_percent;
+    float cpu_idle_percent;
+    float cpu_nice_percent;
+    float cpu_iowait_percent;
+    float cpu_irq_percent;
+    float cpu_softirq_percent;
+    float cpu_steal_percent;
 } info_t;
 
 int my_top(void);
@@ -37,8 +58,10 @@ int usage(void);
 int read_uptime(unsigned long *uptime);
 int read_loadavg(double loadavg[3]);
 int read_tasks(info_t *info);
+int read_stats(cpu_stats_t *stats);
 int count_user(void);
 void format_uptime(unsigned long uptime, char *buffer);
+void calculate_cpu_percent(info_t *info);
 
 int my_putchar(char c);
 int my_isneg(int nb);

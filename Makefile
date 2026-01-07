@@ -14,7 +14,8 @@ SRCS = src/main.c \
 	   src/frame.c \
 	   src/delay.c \
 	   src/username.c \
-	   src/read_info.c
+	   src/read_info.c \
+	   src/cpu_calc.c
 
 OBJS = $(SRCS:.c=.o)
 

@@ -44,6 +44,25 @@ int read_loadavg(double loadavg[3])
     return SUCCESS_CODE;
 }
 
+int read_stats(cpu_stats_t *stats)
+{
+    FILE *file = fopen("/proc/stat", "r");
+
+    if (file == NULL) {
+        my_perror("Error opening /proc/stat");
+        return ERROR_CODE;
+    }
+    if (fscanf(file, "cpu  %lu %lu %lu %lu %lu %lu %lu %lu",
+            &stats->user, &stats->nice, &stats->system, &stats->idle,
+            &stats->iowait, &stats->irq, &stats->softirq, &stats->steal) != 8) {
+        my_perror("Error reading CPU stats");
+        fclose(file);
+        return ERROR_CODE;
+    }
+    fclose(file);
+    return SUCCESS_CODE;
+}
+
 int count_user(void)
 {
     struct utmp entry;
