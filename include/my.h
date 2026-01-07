@@ -30,6 +30,13 @@ typedef struct cpu_stats_s {
     unsigned long steal;
 } cpu_stats_t;
 
+typedef struct mem_info_s {
+    unsigned long mem_total;
+    unsigned long mem_free;
+    unsigned long buffers;
+    unsigned long cached;
+} mem_info_t;
+
 typedef struct info_s {
     unsigned long uptime;
     double loadavg[3];
@@ -40,6 +47,7 @@ typedef struct info_s {
     int zombie_tasks;
     cpu_stats_t prev_cpu_stats;
     cpu_stats_t curr_cpu_stats;
+    mem_info_t mem_info;
     float cpu_user_percent;
     float cpu_system_percent;
     float cpu_idle_percent;
@@ -51,6 +59,7 @@ typedef struct info_s {
 } info_t;
 
 int my_top(void);
+int handle_refresh(info_t *info);
 int username_flag(void);
 int delay_flag(void);
 int frame_flag(void);
@@ -59,9 +68,11 @@ int read_uptime(unsigned long *uptime);
 int read_loadavg(double loadavg[3]);
 int read_tasks(info_t *info);
 int read_stats(cpu_stats_t *stats);
+int read_meminfo(info_t *info);
 int count_user(void);
 void format_uptime(unsigned long uptime, char *buffer);
 void calculate_cpu_percent(info_t *info);
+int display_info(info_t *info);
 
 int my_putchar(char c);
 int my_isneg(int nb);
