@@ -18,18 +18,6 @@ int usage(void)
     return SUCCESS_CODE;
 }
 
-static int parse_delay(char *str)
-{
-    int value;
-
-    if (str == NULL)
-        return -1;
-    value = my_getnbr(str);
-    if (value <= 0)
-        return -1;
-    return value;
-}
-
 static int handle_flag(char flag, char *next, config_t *cfg, int *show_help)
 {
     if (flag == 'h')
@@ -37,8 +25,8 @@ static int handle_flag(char flag, char *next, config_t *cfg, int *show_help)
     if (flag == 'U' && next)
         cfg->username = next;
     if (flag == 'd' && next) {
-        cfg->delay = parse_delay(next);
-        if (cfg->delay == -1)
+        cfg->delay = my_getnbr(next);
+        if (cfg->delay <= 0)
             return ERROR_CODE;
     }
     if (flag == 'n' && next) {
