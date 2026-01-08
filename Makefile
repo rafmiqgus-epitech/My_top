@@ -12,7 +12,6 @@ LDFLAGS = -L. -lmy -lncurses
 SRCS = src/main.c \
 	   src/my_top.c \
 	   src/frame.c \
-	   src/delay.c \
 	   src/username.c \
 	   src/read_info.c \
 	   src/cpu_calc.c \

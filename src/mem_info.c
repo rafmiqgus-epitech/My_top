@@ -28,7 +28,7 @@ static void parse_mem_field(char *label, unsigned long value,
     }
 }
 
-static void parse_mem_ech(char *label, unsigned long value,
+static void parse_swap_and_avail(char *label, unsigned long value,
     info_t *info, int *found)
 {
     if (strcmp(label, "SwapTotal:") == 0) {
@@ -63,7 +63,7 @@ int read_meminfo(info_t *info)
         return mem_error("Error opening /proc/meminfo");
     while (fscanf(file, "%31s %lu %7s", label, &value, unit) == 3) {
         parse_mem_field(label, value, info, &found);
-        parse_mem_ech(label, value, info, &found);
+        parse_swap_and_avail(label, value, info, &found);
         if (found == 7)
             break;
     }

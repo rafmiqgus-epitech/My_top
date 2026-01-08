@@ -53,7 +53,7 @@ static void display_swapinfo(info_t *info)
         info->mem_info.mem_available / 1024);
 }
 
-int read_and_display_system(info_t *info, char *uptime_str)
+static int refresh_system_info(info_t *info, char *uptime_str)
 {
     time_t now;
     struct tm *timeinfo;
@@ -81,7 +81,7 @@ int display_info(info_t *info)
 {
     char uptime_str[128];
 
-    if (read_and_display_system(info, uptime_str) == ERROR_CODE)
+    if (refresh_system_info(info, uptime_str) == ERROR_CODE)
         return ERROR_CODE;
     if (read_stats(&info->curr_cpu_stats) == ERROR_CODE)
         return ERROR_CODE;

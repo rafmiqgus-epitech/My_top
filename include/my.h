@@ -40,6 +40,12 @@ typedef struct mem_info_s {
     unsigned long mem_available;
 } mem_info_t;
 
+typedef struct config_s {
+    int delay;
+    char *username;
+    int max_frames;
+} config_t;
+
 typedef struct info_s {
     unsigned long uptime;
     double loadavg[3];
@@ -66,7 +72,6 @@ int my_top_with_delay(int delay);
 void init_ncurses(int delay);
 int handle_refresh(info_t *info);
 int username_flag(void);
-int delay_flag(void);
 int frame_flag(void);
 int usage(void);
 int read_uptime(unsigned long *uptime);
