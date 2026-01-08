@@ -25,14 +25,14 @@ void format_uptime(unsigned long uptime, char *buffer)
     }
 }
 
-static void init_ncurses(void)
+void init_ncurses(int delay)
 {
     initscr();
     cbreak();
     noecho();
     curs_set(0);
     mousemask(0, NULL);
-    timeout(3000);
+    timeout(delay * 1000);
 }
 
 int handle_refresh(info_t *info)
@@ -45,12 +45,12 @@ int handle_refresh(info_t *info)
     return SUCCESS_CODE;
 }
 
-int my_top(void)
+int my_top_with_delay(int delay)
 {
     info_t info = {0};
     int ch;
 
-    init_ncurses();
+    init_ncurses(delay);
     if (handle_refresh(&info) == ERROR_CODE)
         return ERROR_CODE;
     while (1) {
@@ -63,4 +63,9 @@ int my_top(void)
     }
     endwin();
     return SUCCESS_CODE;
+}
+
+int my_top(void)
+{
+    return my_top_with_delay(3);
 }

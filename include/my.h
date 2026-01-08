@@ -62,6 +62,8 @@ typedef struct info_s {
 } info_t;
 
 int my_top(void);
+int my_top_with_delay(int delay);
+void init_ncurses(int delay);
 int handle_refresh(info_t *info);
 int username_flag(void);
 int delay_flag(void);
