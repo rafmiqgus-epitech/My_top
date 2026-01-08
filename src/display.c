@@ -43,7 +43,17 @@ static void display_meminfo(info_t *info)
         info->mem_info.cached / 1024);
 }
 
-static int read_and_display_system(info_t *info, char *uptime_str)
+static void display_swapinfo(info_t *info)
+{
+    mvprintw(4, 0, "MiB Swap: %lu total, %lu free, %lu used. "
+        "%lu avail Mem",
+        info->mem_info.swap_total / 1024,
+        info->mem_info.swap_free / 1024,
+        (info->mem_info.swap_total - info->mem_info.swap_free) / 1024,
+        info->mem_info.mem_available / 1024);
+}
+
+int read_and_display_system(info_t *info, char *uptime_str)
 {
     time_t now;
     struct tm *timeinfo;
@@ -61,6 +71,8 @@ static int read_and_display_system(info_t *info, char *uptime_str)
     display_tasks(info);
     if (read_meminfo(info) == ERROR_CODE)
         return ERROR_CODE;
+    if (count_user() == ERROR_CODE)
+        return ERROR_CODE;
     display_meminfo(info);
     return SUCCESS_CODE;
 }
@@ -76,6 +88,7 @@ int display_info(info_t *info)
     calculate_cpu_percent(info);
     info->prev_cpu_stats = info->curr_cpu_stats;
     display_cpu(info);
+    display_swapinfo(info);
     refresh();
     return SUCCESS_CODE;
 }

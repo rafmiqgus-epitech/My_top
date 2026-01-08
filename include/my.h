@@ -35,6 +35,9 @@ typedef struct mem_info_s {
     unsigned long mem_free;
     unsigned long buffers;
     unsigned long cached;
+    unsigned long swap_total;
+    unsigned long swap_free;
+    unsigned long mem_available;
 } mem_info_t;
 
 typedef struct info_s {
@@ -69,6 +72,7 @@ int read_loadavg(double loadavg[3]);
 int read_tasks(info_t *info);
 int read_stats(cpu_stats_t *stats);
 int read_meminfo(info_t *info);
+int read_user(void);
 int count_user(void);
 void format_uptime(unsigned long uptime, char *buffer);
 void calculate_cpu_percent(info_t *info);

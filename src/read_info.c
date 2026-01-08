@@ -70,7 +70,7 @@ int count_user(void)
     int fd = open("/var/run/utmp", O_RDONLY);
 
     if (fd == -1) {
-        return 0;
+        return ERROR_CODE;
     }
     while (read(fd, &entry, sizeof(entry)) == sizeof(entry)) {
         if (entry.ut_type == USER_PROCESS) {
