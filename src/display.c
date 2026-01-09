@@ -53,6 +53,20 @@ static void display_swapinfo(info_t *info)
         info->mem_info.mem_available / 1024);
 }
 
+static void display_process_header(void)
+{
+    int max_x;
+    int i;
+
+    getmaxyx(stdscr, i, max_x);
+    attron(A_REVERSE);
+    mvprintw(6, 0, "  PID USER      PR  NI    VIRT    RES    SHR S  %%CPU "
+        "%%MEM     TIME+ COMMAND");
+    for (i = getcurx(stdscr); i < max_x; i++)
+        printw(" ");
+    attroff(A_REVERSE);
+}
+
 static int refresh_system_info(info_t *info, char *uptime_str)
 {
     time_t now;
@@ -89,6 +103,7 @@ int display_info(info_t *info)
     info->prev_cpu_stats = info->curr_cpu_stats;
     display_cpu(info);
     display_swapinfo(info);
+    display_process_header();
     refresh();
     return SUCCESS_CODE;
 }
