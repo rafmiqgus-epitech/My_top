@@ -14,8 +14,11 @@ SCRS_DIR = src
 SRCS = src/main.c \
 	   src/my_top.c \
 	   src/frame.c \
-	   src/delay.c \
-	   src/username.c
+	   src/username.c \
+	   src/read_info.c \
+	   src/cpu_calc.c \
+	   src/mem_info.c \
+	   src/display.c 
 
 OBJS_DIR = obj
 OBJS = $(SRCS:%.c=$(SCRS_DIR)/%.o)

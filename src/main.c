@@ -18,25 +18,53 @@ int usage(void)
     return SUCCESS_CODE;
 }
 
-static int valid_flags(char **argv)
+static int handle_flag(char flag, char *next, config_t *cfg, int *show_help)
 {
-    switch (argv[1][1]) {
-        case 'h':
-            return usage();
-        case 'U':
-            return username_flag();
-        case 'd':
-            return delay_flag();
-        case 'n':
-            return frame_flag();
-        default:
+    if (flag == 'h')
+        *show_help = 1;
+    if (flag == 'U' && next)
+        cfg->username = next;
+    if (flag == 'd' && next) {
+        cfg->delay = my_getnbr(next);
+        if (cfg->delay <= 0)
             return ERROR_CODE;
     }
+    if (flag == 'n' && next) {
+        cfg->max_frames = my_getnbr(next);
+        if (cfg->max_frames <= 0)
+            return ERROR_CODE;
+    }
+    return SUCCESS_CODE;
+}
+
+static int parse_args(int argc, char **argv, config_t *cfg)
+{
+    int i = 1;
+    int show_help = 0;
+    char *next;
+
+    while (i < argc) {
+        if (argv[i][0] != '-')
+            return ERROR_CODE;
+        next = (i + 1 < argc) ? argv[i + 1] : NULL;
+        if (handle_flag(argv[i][1], next, cfg, &show_help) == ERROR_CODE)
+            return ERROR_CODE;
+        if (argv[i][1] != 'h' && next && next[0] != '-')
+            i++;
+        i++;
+    }
+    if (show_help)
+        return usage();
+    return SUCCESS_CODE;
 }
 
 int main(int argc, char **argv)
 {
-    if (argc > 1 && argv[1][0] == '-')
-        return valid_flags(argv);
-    return my_top();
+    config_t cfg = {3, NULL, -1};
+
+    if (argc > 1) {
+        if (parse_args(argc, argv, &cfg) != 0)
+            return ERROR_CODE;
+    }
+    return my_top_with_delay(cfg.delay);
 }
