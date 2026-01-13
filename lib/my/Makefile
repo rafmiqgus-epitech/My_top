@@ -30,7 +30,7 @@ SRCS = my_putchar.c \
 OBJS = $(SRCS:.c=.o)
 
 NAME = libmy.a
-LIB_DIR = ../..
+LIB_DIR = ..
 
 all: $(LIB_DIR)/$(NAME)
 

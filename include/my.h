@@ -7,12 +7,6 @@
 
 #ifndef MY_H_
     #define MY_H_
-    #include <stdio.h>
-    #include <stdlib.h>
-    #include <unistd.h>
-    #include <string.h>
-    #include <dirent.h>
-    #include <ncurses.h>
     #define ERROR_CODE 84
     #define SUCCESS_CODE 0
 
