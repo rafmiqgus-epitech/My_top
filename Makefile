@@ -5,21 +5,23 @@
 ## Makefile for organized
 ##
 
+NAME = my_top
 CC = epiclang
 CFLAGS = -Wall -Wextra -Iinclude
 LDFLAGS = -L. -lmy -lncurses
 
+SCRS_DIR = src
 SRCS = src/main.c \
 	   src/my_top.c \
 	   src/frame.c \
 	   src/delay.c \
 	   src/username.c
 
-OBJS = $(SRCS:.c=.o)
+OBJS_DIR = obj
+OBJS = $(SRCS:%.c=$(SCRS_DIR)/%.o)
 
 LIB_DIR = lib/my
 LIB = libmy.a
-NAME = my_top
 
 all: $(NAME)
 
@@ -29,11 +31,13 @@ $(NAME): $(LIB) $(OBJS)
 $(LIB):
 	$(MAKE) -C $(LIB_DIR)
 
-%.o: %.c include/*.h
+$(OBJS_DIR)/%.o: %.c include/*.h
+	@mkdir -p $(OBJS_DIR)
+	@mkdir -p $(dir $@)
 	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
-	rm -f $(OBJS)
+	rm -f $(OBJS_DIR)
 	$(MAKE) -C $(LIB_DIR) clean
 
 fclean: clean
