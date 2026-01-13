@@ -7,7 +7,7 @@
 
 #include "my.h"
 
-int read_process_stat(int pid, process_s *process)
+int read_process_stat(int pid, process_t *process)
 {
     char path[64];
     FILE *file;
@@ -31,7 +31,7 @@ int read_process_stat(int pid, process_s *process)
     return SUCCESS_CODE;
 }
 
-int read_process_statm(int pid, process_s *process)
+int read_process_statm(int pid, process_t *process)
 {
     char path[64];
     FILE *file;
@@ -72,7 +72,7 @@ int get_username_by_uid(int uid, char *username, size_t size)
     return ERROR_CODE;
 }
 
-int read_process_info(int pid, process_s *process, unsigned long total_memory)
+int read_process_info(int pid, process_t *process, unsigned long total_memory)
 {
     if (read_process_stat(pid, process) != SUCCESS_CODE)
         return ERROR_CODE;
