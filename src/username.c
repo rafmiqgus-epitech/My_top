@@ -5,7 +5,7 @@
 ** username flag
 */
 
-#include "my.h"
+#include "../include/my_top.h"
 
 int username_flag(void)
 {

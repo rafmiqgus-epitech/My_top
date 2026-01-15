@@ -8,20 +8,24 @@
 NAME = my_top
 CC = epiclang
 CFLAGS = -Wall -Wextra -Iinclude
-LDFLAGS = -L. -lmy -lncurses
+LDFLAGS = -L./lib -lmy -lncurses
 
-SCRS_DIR = src
-SRCS = src/main.c \
-	   src/my_top.c \
-	   src/frame.c \
-	   src/username.c \
-	   src/read_info.c \
-	   src/cpu_calc.c \
-	   src/mem_info.c \
-	   src/display.c 
+SRCS_DIR = src
+SRCS = $(SRCS_DIR)/cli/parse_args.c \
+	   $(SRCS_DIR)/core/system.c \
+	   $(SRCS_DIR)/core/users.c \
+	   $(SRCS_DIR)/frame.c \
+	   $(SRCS_DIR)/main.c \
+	   $(SRCS_DIR)/my_top.c \
+	   $(SRCS_DIR)/procfs/read_system.c \
+	   $(SRCS_DIR)/procfs/read_tasks.c \
+	   $(SRCS_DIR)/ui/draw.c \
+	   $(SRCS_DIR)/ui/ui.c \
+	   $(SRCS_DIR)/username.c \
+	   $(SRCS_DIR)/util/time.c
 
 OBJS_DIR = obj
-OBJS = $(SRCS:%.c=$(SCRS_DIR)/%.o)
+OBJS = $(SRCS:$(SRCS_DIR)/%.c=$(OBJS_DIR)/%.o)
 
 LIB_DIR = lib/my
 LIB = libmy.a
@@ -34,13 +38,13 @@ $(NAME): $(LIB) $(OBJS)
 $(LIB):
 	$(MAKE) -C $(LIB_DIR)
 
-$(OBJS_DIR)/%.o: %.c include/*.h
+$(OBJS_DIR)/%.o: $(SRCS_DIR)/%.c include/*.h
 	@mkdir -p $(OBJS_DIR)
 	@mkdir -p $(dir $@)
 	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
-	rm -f $(OBJS_DIR)
+	rm -rf $(OBJS_DIR)
 	$(MAKE) -C $(LIB_DIR) clean
 
 fclean: clean

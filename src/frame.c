@@ -5,7 +5,7 @@
 ** frame flag
 */
 
-#include "my.h"
+#include "../include/my_top.h"
 
 int frame_flag(void)
 {

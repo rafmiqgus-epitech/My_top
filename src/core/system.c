@@ -1,11 +1,14 @@
 /*
 ** EPITECH PROJECT, 2026
-** my_top
+** update_system.c
 ** File description:
-** CPU calculations
+** info_t udpate
 */
 
-#include "my.h"
+#include "../../include/procfs/read_system.h"
+#include "../../include/procfs/read_tasks.h"
+#include "../../include/core/users.h"
+#include "../../include/util/time.h"
 
 static void calc_cpu_basic(info_t *info, unsigned long total_delta)
 {
@@ -50,4 +53,24 @@ void calculate_cpu_percent(info_t *info)
         return;
     calc_cpu_basic(info, total_delta);
     calc_cpu_advanced(info, total_delta);
+}
+
+int update_info(info_t *info, char *uptime_str)
+{
+    if (read_uptime(&info->uptime) == ERROR_CODE)
+        return ERROR_CODE;
+    format_uptime(info->uptime, uptime_str);
+    if (read_loadavg(info->loadavg) == ERROR_CODE)
+        return ERROR_CODE;
+    if (read_tasks(info) == ERROR_CODE)
+        return ERROR_CODE;
+    if (read_meminfo(info) == ERROR_CODE)
+        return ERROR_CODE;
+    if (count_user() == ERROR_CODE)
+        return ERROR_CODE;
+    if (read_cpu_stat(&info->curr_cpu_stats) == ERROR_CODE)
+        return ERROR_CODE;
+    calculate_cpu_percent(info);
+    info->prev_cpu_stats = info->curr_cpu_stats;
+    return SUCCESS_CODE;
 }

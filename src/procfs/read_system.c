@@ -2,10 +2,73 @@
 ** EPITECH PROJECT, 2026
 ** my_top
 ** File description:
-** Memory information functions
+** all function for read info
 */
 
-#include "my.h"
+#include <stdio.h>
+#include <utmp.h>
+#include <fcntl.h>
+#include <unistd.h>
+#include <dirent.h>
+#include <string.h>
+#include "../../include/my_top.h"
+#include "../../include/core/system.h"
+
+int read_uptime(unsigned long *uptime)
+{
+    double uptime_float;
+    FILE *file = fopen("/proc/uptime", "r");
+
+    if (file == NULL) {
+        perror("Error opening /proc/uptime");
+        return ERROR_CODE;
+    }
+    if (fscanf(file, "%lf", &uptime_float) != 1) {
+        perror("Error reading uptime");
+        fclose(file);
+        return ERROR_CODE;
+    }
+    *uptime = (unsigned long)(uptime_float);
+    fclose(file);
+    return SUCCESS_CODE;
+}
+
+int read_loadavg(double loadavg[3])
+{
+    FILE *file = fopen("/proc/loadavg", "r");
+
+    if (file == NULL) {
+        perror("Error opening /proc/loadavg");
+        return ERROR_CODE;
+    }
+    if (fscanf(file, "%lf %lf %lf",
+            &loadavg[0], &loadavg[1], &loadavg[2]) != 3) {
+        perror("Error reading load averages");
+        fclose(file);
+        return ERROR_CODE;
+    }
+    fclose(file);
+    return SUCCESS_CODE;
+}
+
+int read_cpu_stat(cpu_info_t *stats)
+{
+    FILE *file = fopen("/proc/stat", "r");
+
+    if (file == NULL) {
+        perror("Error opening /proc/stat");
+        return ERROR_CODE;
+    }
+    if (fscanf(file, "cpu  %lu %lu %lu %lu %lu %lu %lu %lu",
+            &stats->user, &stats->nice, &stats->system, &stats->idle,
+            &stats->iowait, &stats->irq, &stats->softirq, &stats->steal) != 8) {
+        perror("Error reading CPU stats");
+        fclose(file);
+        return ERROR_CODE;
+    }
+    fclose(file);
+    return SUCCESS_CODE;
+}
 
 static void parse_mem_field(char *label, unsigned long value,
     info_t *info, int *found)
@@ -47,7 +110,7 @@ static void parse_swap_and_avail(char *label, unsigned long value,
 
 static int mem_error(char *msg)
 {
-    my_perror(msg);
+    perror(msg);
     return ERROR_CODE;
 }
 

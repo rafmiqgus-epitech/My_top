@@ -5,7 +5,11 @@
 ** all display function
 */
 
-#include "my.h"
+#include "../../include/my_top.h"
+#include "../../include/core/users.h"
+#include "../../include/core/system.h"
+#include <ncurses.h>
+#include <time.h>
 
 static void display_header(info_t *info, struct tm *tm, char *uptime)
 {
@@ -67,43 +71,13 @@ static void display_process_header(void)
     attroff(A_REVERSE);
 }
 
-static int refresh_system_info(info_t *info, char *uptime_str)
+int display_info(info_t *info, struct tm *timeinfo, const char *uptime_str)
 {
-    time_t now;
-    struct tm *timeinfo;
-
-    time(&now);
-    timeinfo = localtime(&now);
-    if (read_uptime(&info->uptime) == ERROR_CODE)
-        return ERROR_CODE;
-    format_uptime(info->uptime, uptime_str);
-    if (read_loadavg(info->loadavg) == ERROR_CODE)
-        return ERROR_CODE;
-    display_header(info, timeinfo, uptime_str);
-    if (read_tasks(info) == ERROR_CODE)
-        return ERROR_CODE;
-    display_tasks(info);
-    if (read_meminfo(info) == ERROR_CODE)
-        return ERROR_CODE;
-    if (count_user() == ERROR_CODE)
-        return ERROR_CODE;
-    display_meminfo(info);
-    return SUCCESS_CODE;
-}
-
-int display_info(info_t *info)
-{
-    char uptime_str[128];
-
-    if (refresh_system_info(info, uptime_str) == ERROR_CODE)
-        return ERROR_CODE;
-    if (read_stats(&info->curr_cpu_stats) == ERROR_CODE)
-        return ERROR_CODE;
-    calculate_cpu_percent(info);
-    info->prev_cpu_stats = info->curr_cpu_stats;
     display_cpu(info);
     display_swapinfo(info);
     display_process_header();
-    refresh();
+    display_header(info, timeinfo, uptime_str);
+    display_tasks(info);
+    display_meminfo(info);
     return SUCCESS_CODE;
 }
