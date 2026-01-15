@@ -45,6 +45,11 @@ int read_tasks(info_t *info)
 
     if (proc_dir == NULL)
         return ERROR_CODE;
+    info->total_tasks = 0;
+    info->running_tasks = 0;
+    info->sleeping_tasks = 0;
+    info->stopped_tasks = 0;
+    info->zombie_tasks = 0;
     entry = readdir(proc_dir);
     while (entry != NULL) {
         if (entry->d_name[0] >= '0' && entry->d_name[0] <= '9')
