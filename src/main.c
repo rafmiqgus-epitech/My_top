@@ -11,7 +11,7 @@
 
 int main(int argc, char **argv)
 {
-    config_t cfg;
+    config_t cfg = { .delay = 3, .max_frames = 0, .username = NULL};
 
     if (parse_args(argc, argv, &cfg) == ERROR_CODE)
         return ERROR_CODE;
