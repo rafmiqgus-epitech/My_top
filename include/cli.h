@@ -14,6 +14,12 @@ typedef struct config_s {
     int max_frames;
 } config_t;
 
+typedef enum {
+    PARSE_ERROR = -1,
+    PARSE_OK = 0,
+    PARSE_HELP = 1,
+} parse_status_t;
+
 int parse_args(int argc, char **argv, config_t *cfg);
 
 #endif // !CLI_H_

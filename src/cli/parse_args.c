@@ -11,16 +11,6 @@
 #include <stdio.h>
 #include <stdbool.h>
 
-static void print_usage(void)
-{
-    printf("Usage: \n   ./my_top [options]\n"
-        "\nOptions:\n"
-        "    -h          Display this help message\n"
-        "    -U          Display username\n"
-        "    -d          Display delay\n"
-        "    -n          Display frame number\n");
-}
-
 static int handle_flag(char flag, char *next, config_t *cfg, bool *show_help)
 {
     if (flag == 'h')
@@ -40,7 +30,7 @@ static int handle_flag(char flag, char *next, config_t *cfg, bool *show_help)
     return SUCCESS_CODE;
 }
 
-int parse_args(int argc, char **argv, config_t *cfg)
+parse_status_t parse_args(int argc, char **argv, config_t *cfg)
 {
     int i = 1;
     bool show_help = false;
@@ -48,17 +38,15 @@ int parse_args(int argc, char **argv, config_t *cfg)
 
     while (i < argc) {
         if (argv[i][0] != '-')
-            return ERROR_CODE;
+            return PARSE_ERROR;
         next = (i + 1 < argc) ? argv[i + 1] : NULL;
-        if (handle_flag(argv[i][1], next, cfg, &show_help) == ERROR_CODE)
-            return ERROR_CODE;
+        if (handle_flag(argv[i][1], next, cfg, &show_help) == PARSE_ERROR)
+            return PARSE_ERROR;
         if (argv[i][1] != 'h' && next && next[0] != '-')
             i++;
         i++;
     }
-    if (show_help) {
-        print_usage();
-        return SUCCESS_CODE;
-    }
-    return SUCCESS_CODE;
+    if (show_help)
+        return PARSE_HELP;
+    return PARSE_OK;
 }
