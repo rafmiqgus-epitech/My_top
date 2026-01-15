@@ -6,6 +6,7 @@
 */
 
 #include "my.h"
+#include <stdio.h>
 
 int read_process_stat(int pid, process_t *process)
 {
@@ -18,12 +19,12 @@ int read_process_stat(int pid, process_t *process)
         return ERROR_CODE;
         
     fscanf(file, "%*d %*s %c %*d %*d %*d %*d %*d %*u %*u %*u %*u %*u %lu %lu %*d %*d %*d %*d %*u %lu %lu %lu",
-           &process->state,
-           &process->utime,
-           &process->stime,
-           &process->virtual_mem,
-           &process->resident_mem,
-           &process->shared_mem);
+            &process->state,
+            &process->utime,
+            &process->stime,
+            &process->virtual_mem,
+            &process->resident_mem,
+            &process->shared_mem);
 
     fclose(file);
     process->total_time = process->utime + process->stime;
@@ -42,9 +43,9 @@ int read_process_statm(int pid, process_t *process)
         return ERROR_CODE;
         
     fscanf(file, "%lu %lu %lu",
-           &process->virtual_mem,
-           &process->resident_mem,
-           &process->shared_mem);
+            &process->virtual_mem,
+            &process->resident_mem,
+            &process->shared_mem);
 
     fclose(file);
     return SUCCESS_CODE;
@@ -77,7 +78,6 @@ int read_process_info(int pid, process_t *process, unsigned long total_memory)
     if (read_process_stat(pid, process) != SUCCESS_CODE)
         return ERROR_CODE;
 
-    // For simplicity, we skip UID retrieval and username mapping in this example
     snprintf(process->user, sizeof(process->user), "unknown");
 
     process->mem_percent = (float)process->resident_mem / (float)total_memory * 100.0f;
