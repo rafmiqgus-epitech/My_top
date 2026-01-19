@@ -71,7 +71,7 @@ static void display_process_header(void)
     attroff(A_REVERSE);
 }
 
-int display_info(info_t *info, struct tm *timeinfo, const char *uptime_str)
+int display_info(info_t *info, struct tm *timeinfo, char uptime_str[128])
 {
     display_cpu(info);
     display_swapinfo(info);

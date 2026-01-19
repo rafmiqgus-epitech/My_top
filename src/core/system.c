@@ -55,7 +55,7 @@ void calculate_cpu_percent(info_t *info)
     calc_cpu_advanced(info, total_delta);
 }
 
-int update_info(info_t *info, char *uptime_str)
+int update_info(info_t *info, char uptime_str[128])
 {
     if (read_uptime(&info->uptime) == ERROR_CODE)
         return ERROR_CODE;
