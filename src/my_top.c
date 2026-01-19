@@ -11,11 +11,32 @@
 #include "../include/core/system.h"
 #include <ncurses.h>
 #include <time.h>
+#include <stdbool.h>
+
+int my_top_loop(info_t *info, time_t *now, char uptime_str[128])
+{
+    int ch;
+    struct tm *timeinfo;
+
+    while (true) {
+        ch = getch();
+        if (ch == 'q' || ch == 'Q')
+            break;
+        if (update_info(info, uptime_str) == ERROR_CODE)
+            return ERROR_CODE;
+        time(now);
+        timeinfo = localtime(now);
+        if ((ch == ERR || ch == KEY_RESIZE) &&
+            ui_render_frame(info, timeinfo, uptime_str) == ERROR_CODE)
+            return ERROR_CODE;
+    }
+    endwin();
+    return SUCCESS_CODE;
+}
 
 int run_my_top(config_t *cfg)
 {
     info_t info = {0};
-    int ch;
     char uptime_str[128];
     time_t now;
     struct tm *timeinfo;
@@ -27,18 +48,5 @@ int run_my_top(config_t *cfg)
     init_ncurses(cfg->delay);
     if (ui_render_frame(&info, timeinfo, uptime_str) == ERROR_CODE)
         return ERROR_CODE;
-    while (1) {
-        ch = getch();
-        if (ch == 'q' || ch == 'Q')
-            break;
-        if (update_info(&info, uptime_str) == ERROR_CODE)
-            return ERROR_CODE;
-        time(&now);
-        timeinfo = localtime(&now);
-        if ((ch == ERR || ch == KEY_RESIZE) &&
-            ui_render_frame(&info, timeinfo, uptime_str) == ERROR_CODE)
-            return ERROR_CODE;
-    }
-    endwin();
-    return SUCCESS_CODE;
+    return my_top_loop(&info, &now, uptime_str);
 }
