@@ -13,6 +13,7 @@ LDFLAGS = -L./lib -lmy -lncurses
 SRCS_DIR = src
 SRCS = $(SRCS_DIR)/cli/parse_args.c \
 	   $(SRCS_DIR)/core/system.c \
+	   $(SRCS_DIR)/core/process.c \
 	   $(SRCS_DIR)/core/users.c \
 	   $(SRCS_DIR)/frame.c \
 	   $(SRCS_DIR)/main.c \

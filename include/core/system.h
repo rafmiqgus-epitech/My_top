@@ -8,6 +8,8 @@
 #ifndef SYSTEM_H_
     #define SYSTEM_H_
 
+    #include "process.h"
+
 typedef struct cpu_info_s {
     unsigned long user;
     unsigned long nice;
@@ -48,6 +50,7 @@ typedef struct info_s {
     cpu_info_t prev_cpu_stats;
     cpu_info_t curr_cpu_stats;
     mem_info_t mem_info;
+    process_list_t process_list;
 } info_t;
 
 int update_info(info_t *info, char *uptime_str);

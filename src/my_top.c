@@ -22,15 +22,20 @@ int my_top_loop(info_t *info, time_t *now, char uptime_str[128])
         ch = getch();
         if (ch == 'q' || ch == 'Q')
             break;
-        if (update_info(info, uptime_str) == ERROR_CODE)
+        if (update_info(info, uptime_str) == ERROR_CODE) {
+            process_list_clear(&info->process_list);
             return ERROR_CODE;
+        }
         time(now);
         timeinfo = localtime(now);
         if ((ch == ERR || ch == KEY_RESIZE) &&
-            ui_render_frame(info, timeinfo, uptime_str) == ERROR_CODE)
+            ui_render_frame(info, timeinfo, uptime_str) == ERROR_CODE) {
+            process_list_clear(&info->process_list);
             return ERROR_CODE;
+        }
     }
     endwin();
+    process_list_clear(&info->process_list);
     return SUCCESS_CODE;
 }
 
