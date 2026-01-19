@@ -32,10 +32,14 @@ static void display_cpu(info_t *info)
 {
     printw("%%Cpu(s): %.1f us, %.1f sy, %.1f ni, %.1f id, "
         "%.1f wa, %.1f hi, %.1f si, %.1f st\n",
-        info->cpu_user_percent, info->cpu_system_percent,
-        info->cpu_nice_percent, info->cpu_idle_percent,
-        info->cpu_iowait_percent, info->cpu_irq_percent,
-        info->cpu_softirq_percent, info->cpu_steal_percent);
+        info->curr_cpu_stats.cpu_user_percent,
+        info->curr_cpu_stats.cpu_system_percent,
+        info->curr_cpu_stats.cpu_nice_percent,
+        info->curr_cpu_stats.cpu_idle_percent,
+        info->curr_cpu_stats.cpu_iowait_percent,
+        info->curr_cpu_stats.cpu_irq_percent,
+        info->curr_cpu_stats.cpu_softirq_percent,
+        info->curr_cpu_stats.cpu_steal_percent);
 }
 
 static void display_meminfo(info_t *info)

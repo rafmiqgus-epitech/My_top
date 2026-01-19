@@ -17,6 +17,14 @@ typedef struct cpu_info_s {
     unsigned long irq;
     unsigned long softirq;
     unsigned long steal;
+    float cpu_user_percent;
+    float cpu_system_percent;
+    float cpu_idle_percent;
+    float cpu_nice_percent;
+    float cpu_iowait_percent;
+    float cpu_irq_percent;
+    float cpu_softirq_percent;
+    float cpu_steal_percent;
 } cpu_info_t;
 
 typedef struct mem_info_s {
@@ -40,14 +48,6 @@ typedef struct info_s {
     cpu_info_t prev_cpu_stats;
     cpu_info_t curr_cpu_stats;
     mem_info_t mem_info;
-    float cpu_user_percent;
-    float cpu_system_percent;
-    float cpu_idle_percent;
-    float cpu_nice_percent;
-    float cpu_iowait_percent;
-    float cpu_irq_percent;
-    float cpu_softirq_percent;
-    float cpu_steal_percent;
 } info_t;
 
 int update_info(info_t *info, char *uptime_str);
