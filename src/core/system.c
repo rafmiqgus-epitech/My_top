@@ -71,6 +71,7 @@ int update_info(info_t *info, char uptime_str[128])
     if (read_cpu_stat(&info->curr_cpu_stats) == ERROR_CODE)
         return ERROR_CODE;
     calculate_cpu_percent(info);
+    process_list_refresh(&info->process_list);
     info->prev_cpu_stats = info->curr_cpu_stats;
     return SUCCESS_CODE;
 }

@@ -7,8 +7,13 @@
 
 #ifndef PROCESS_H_
     #define PROCESS_H_
+    #define STAT_FIELDS 6
+    #define STATM_FIELDS 2
+    #define STATUS_FIELDS 1
 
     #include <stddef.h>
+    #include <stdbool.h>
+    #include <stdio.h>
 
 typedef struct process_s {
     int pid;
@@ -24,7 +29,7 @@ typedef struct process_s {
     unsigned long total_time;
     unsigned long stime;
     unsigned long utime;
-    char command[256];
+    char command[8192];
 } process_t;
 
 typedef struct process_node_s {
@@ -38,5 +43,11 @@ typedef struct process_list_s {
 } process_list_t;
 
 void process_list_clear(process_list_t *list);
+int process_list_build(process_list_t *list);
+int process_list_refresh(process_list_t *list);
+bool read_process_stat(int pid, process_t *process);
+bool read_process_statm(int pid, process_t *process);
+bool read_process_status(int pid, process_t *process);
+bool read_process_cmdline(int pid, process_t *process);
 
 #endif // !PROCESS_H_

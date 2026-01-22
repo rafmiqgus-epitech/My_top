@@ -2,13 +2,14 @@
 ** EPITECH PROJECT, 2026
 ** system.h
 ** File description:
-** system information handling 
+** system information handling
 */
 
 #ifndef SYSTEM_H_
     #define SYSTEM_H_
 
     #include "process.h"
+    #include <stdbool.h>
 
 typedef struct cpu_info_s {
     unsigned long user;

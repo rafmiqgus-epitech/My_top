@@ -20,6 +20,10 @@ SRCS = $(SRCS_DIR)/cli/parse_args.c \
 	   $(SRCS_DIR)/my_top.c \
 	   $(SRCS_DIR)/procfs/read_system.c \
 	   $(SRCS_DIR)/procfs/read_tasks.c \
+	   $(SRCS_DIR)/procfs/read_process_stat.c \
+	   $(SRCS_DIR)/procfs/read_process_statm.c \
+	   $(SRCS_DIR)/procfs/read_process_status.c \
+	   $(SRCS_DIR)/procfs/read_process_cmdline.c \
 	   $(SRCS_DIR)/ui/draw.c \
 	   $(SRCS_DIR)/ui/ui.c \
 	   $(SRCS_DIR)/username.c \
