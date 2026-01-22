@@ -13,23 +13,30 @@
 #include <time.h>
 #include <stdbool.h>
 
+static int handle_frame_update(info_t *info, char uptime_str[128],
+    int ch, time_t *now)
+{
+    struct tm *timeinfo;
+
+    if (update_info(info, uptime_str) == ERROR_CODE)
+        return ERROR_CODE;
+    time(now);
+    timeinfo = localtime(now);
+    if ((ch == ERR || ch == KEY_RESIZE) &&
+        ui_render_frame(info, timeinfo, uptime_str) == ERROR_CODE)
+        return ERROR_CODE;
+    return SUCCESS_CODE;
+}
+
 int my_top_loop(info_t *info, time_t *now, char uptime_str[128])
 {
     int ch;
-    struct tm *timeinfo;
 
     while (true) {
         ch = getch();
         if (ch == 'q' || ch == 'Q')
             break;
-        if (update_info(info, uptime_str) == ERROR_CODE) {
-            process_list_clear(&info->process_list);
-            return ERROR_CODE;
-        }
-        time(now);
-        timeinfo = localtime(now);
-        if ((ch == ERR || ch == KEY_RESIZE) &&
-            ui_render_frame(info, timeinfo, uptime_str) == ERROR_CODE) {
+        if (handle_frame_update(info, uptime_str, ch, now) == ERROR_CODE) {
             process_list_clear(&info->process_list);
             return ERROR_CODE;
         }

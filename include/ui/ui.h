@@ -2,12 +2,12 @@
 ** EPITECH PROJECT, 2026
 ** ui.h
 ** File description:
-**
+** ui handling
 */
 
 #ifndef UI_H_
     #define UI_H_
-    
+
     #include "../my_top.h"
 
 struct tm;

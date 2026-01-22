@@ -11,4 +11,3 @@
 void format_uptime(unsigned long uptime, char *buffer);
 
 #endif // !TIME_H_
-

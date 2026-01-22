@@ -12,4 +12,3 @@
 
 
 #endif // !SNAPSHOT_H_
-
