@@ -77,11 +77,11 @@ static void display_process_header(void)
 
 int display_info(info_t *info, struct tm *timeinfo, char uptime_str[128])
 {
-    display_cpu(info);
-    display_swapinfo(info);
-    display_process_header();
     display_header(info, timeinfo, uptime_str);
     display_tasks(info);
+    display_cpu(info);
     display_meminfo(info);
+    display_swapinfo(info);
+    display_process_header();
     return SUCCESS_CODE;
 }
