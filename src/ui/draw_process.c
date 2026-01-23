@@ -62,7 +62,8 @@ void display_processes(process_list_t *list, const char *username)
     char short_cmd[256];
     char virt_str[16];
 
-    getmaxyx(stdscr, max_y, max_x);
+    max_y = getmaxy(stdscr);
+    max_x = getmaxx(stdscr);
     cmd_w = (max_x - 76 < 10) ? 10 : max_x - 76;
     while (current != NULL && getcury(stdscr) < max_y - 1) {
         if (username && strcmp(current->proc.user, username) != 0) {

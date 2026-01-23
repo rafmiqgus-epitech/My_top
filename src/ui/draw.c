@@ -67,7 +67,7 @@ static void display_process_header(void)
     int max_x;
     int i;
 
-    getmaxyx(stdscr, i, max_x);
+    max_x = getmaxx(stdscr);
     attron(A_REVERSE);
     printw("\n%5s %-9s %3s %3s %8s %6s %6s %c %5s %4s %7s %s",
         "PID", "USER", "PR", "NI", "VIRT", "RES", "SHR", 'S',
