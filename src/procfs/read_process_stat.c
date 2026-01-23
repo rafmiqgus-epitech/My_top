@@ -23,12 +23,20 @@ static char *clean_stat_buffer(char *buff)
     return clean_buff;
 }
 
+static void apply_stat_values(process_t *process, long priority, long nice)
+{
+    process->nice = (int)nice;
+    process->priority = (int)priority;
+    process->total_time = process->utime + process->stime;
+    process->cpu_percent = 0.0;
+}
+
 static bool process_stat_file(process_t *process, FILE *file)
 {
     char buff[2046];
     char *clean_buff;
     const char *fmt = " %c %*ld %*ld %*ld %*ld %*ld %*lu %*lu "
-        "%*lu %*lu %*lu %lu %lu %*ld %*ld %ld %ld %*ld %*ld %*lu %lu %*ld";
+        "%*lu %*lu %*lu %lu %lu %*ld %*ld %ld %ld %*ld %*ld %llu %lu %*ld";
     int n;
     long priority;
     long nice;
@@ -39,11 +47,11 @@ static bool process_stat_file(process_t *process, FILE *file)
     if (!clean_buff)
         return false;
     n = sscanf(clean_buff, fmt, &process->state, &process->utime,
-        &process->stime, &priority, &nice, &process->virtual_mem);
-    if (n != STAT_FIELDS)
+        &process->stime, &priority, &nice, &process->starttime,
+        &process->virtual_mem);
+    if (n != 7)
         return false;
-    process->priority = (int)priority;
-    process->nice = (int)nice;
+    apply_stat_values(process, priority, nice);
     return true;
 }
 

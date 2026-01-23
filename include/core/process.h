@@ -29,6 +29,7 @@ typedef struct process_s {
     unsigned long total_time;
     unsigned long stime;
     unsigned long utime;
+    unsigned long long starttime;
     char command[8192];
 } process_t;
 
@@ -43,8 +44,10 @@ typedef struct process_list_s {
 } process_list_t;
 
 void process_list_clear(process_list_t *list);
-int process_list_build(process_list_t *list);
-int process_list_refresh(process_list_t *list);
+int process_list_build(process_list_t *list, unsigned long mem_total,
+    unsigned long uptime);
+int process_list_refresh(process_list_t *list, unsigned long mem_total,
+    unsigned long uptime);
 bool read_process_stat(int pid, process_t *process);
 bool read_process_statm(int pid, process_t *process);
 bool read_process_status(int pid, process_t *process);

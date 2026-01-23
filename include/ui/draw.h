@@ -8,8 +8,11 @@
 #ifndef DRAW_H_
     #define DRAW_H_
 
+    #include "../core/process.h"
+
 struct tm;
 
 int display_info(info_t *info, struct tm *timeinfo, const char *uptime_str);
+void display_processes(process_list_t *list);
 
 #endif // !DRAW_H_

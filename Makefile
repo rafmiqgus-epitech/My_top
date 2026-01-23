@@ -25,6 +25,7 @@ SRCS = $(SRCS_DIR)/cli/parse_args.c \
 	   $(SRCS_DIR)/procfs/read_process_status.c \
 	   $(SRCS_DIR)/procfs/read_process_cmdline.c \
 	   $(SRCS_DIR)/ui/draw.c \
+	   $(SRCS_DIR)/ui/draw_process.c \
 	   $(SRCS_DIR)/ui/ui.c \
 	   $(SRCS_DIR)/username.c \
 	   $(SRCS_DIR)/util/time.c

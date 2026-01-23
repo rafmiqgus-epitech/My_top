@@ -8,6 +8,7 @@
 #include "../../include/my_top.h"
 #include "../../include/core/users.h"
 #include "../../include/core/system.h"
+#include "../../include/ui/draw.h"
 #include <ncurses.h>
 #include <time.h>
 
@@ -68,20 +69,23 @@ static void display_process_header(void)
 
     getmaxyx(stdscr, i, max_x);
     attron(A_REVERSE);
-    printw("\n  PID USER      PR  NI    VIRT    RES    SHR S  %%CPU "
-        "%%MEM     TIME+ COMMAND");
+    printw("\n%5s %-9s %3s %3s %8s %6s %6s %c %5s %4s %7s %s",
+        "PID", "USER", "PR", "NI", "VIRT", "RES", "SHR", 'S',
+        "%CPU", "%MEM", "TIME+", "COMMAND");
     for (i = getcurx(stdscr); i < max_x; i++)
         printw(" ");
     attroff(A_REVERSE);
+    printw("\n");
 }
 
-int display_info(info_t *info, struct tm *timeinfo, char uptime_str[128])
+int display_info(info_t *info, struct tm *timeinfo, const char *uptime_str)
 {
-    display_header(info, timeinfo, uptime_str);
+    display_header(info, timeinfo, (char *)uptime_str);
     display_tasks(info);
     display_cpu(info);
     display_meminfo(info);
     display_swapinfo(info);
     display_process_header();
+    display_processes(&info->process_list);
     return SUCCESS_CODE;
 }

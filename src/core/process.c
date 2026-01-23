@@ -13,6 +13,7 @@
 #include <strings.h>
 #include <errno.h>
 #include <stdbool.h>
+#include <unistd.h>
 
 
 void process_list_clear(process_list_t *list)
@@ -49,7 +50,30 @@ static void process_list_push(process_node_t *process_node,
     list->size++;
 }
 
-static bool process_build(int pid, process_t *process)
+static void process_convert_memory(process_t *process, unsigned long mem_total,
+    unsigned long uptime)
+{
+    long page_size = sysconf(_SC_PAGESIZE);
+    long hertz = sysconf(_SC_CLK_TCK);
+    unsigned long seconds;
+
+    process->virtual_mem = process->virtual_mem / 1024;
+    process->resident_mem = (process->resident_mem * page_size) / 1024;
+    process->shared_mem = (process->shared_mem * page_size) / 1024;
+    if (mem_total > 0)
+        process->mem_percent = (process->resident_mem * 100.0) / mem_total;
+    else
+        process->mem_percent = 0.0;
+    seconds = uptime - (process->starttime / hertz);
+    if (seconds > 0) {
+        process->cpu_percent = 100.0 *
+            ((process->total_time / (float)hertz) / seconds);
+    } else
+        process->cpu_percent = 0.0;
+}
+
+static bool process_build(int pid, process_t *process,
+    unsigned long mem_total, unsigned long uptime)
 {
     if (process == NULL)
         return false;
@@ -62,6 +86,7 @@ static bool process_build(int pid, process_t *process)
         return false;
     if (!read_process_cmdline(pid, process))
         return false;
+    process_convert_memory(process, mem_total, uptime);
     return true;
 }
 
@@ -116,7 +141,8 @@ static void process_list_sort(process_list_t *list)
     list->head = process_list_merge(left_list.head, right_list.head);
 }
 
-static void process_entry(struct dirent *entry, process_list_t *list)
+static void process_entry(struct dirent *entry, process_list_t *list,
+    unsigned long mem_total, unsigned long uptime)
 {
     char *endptr;
     int pid;
@@ -127,7 +153,7 @@ static void process_entry(struct dirent *entry, process_list_t *list)
     pid = strtol(entry->d_name, &endptr, 10);
     if (*endptr != '\0' || endptr == entry->d_name || errno == ERANGE)
         return;
-    if (!process_build(pid, &process))
+    if (!process_build(pid, &process, mem_total, uptime))
         return;
     process_node = malloc(sizeof(process_node_t));
     if (!process_node) {
@@ -140,7 +166,8 @@ static void process_entry(struct dirent *entry, process_list_t *list)
     return;
 }
 
-int process_list_build(process_list_t *list)
+int process_list_build(process_list_t *list, unsigned long mem_total,
+    unsigned long uptime)
 {
     DIR *proc_dir = opendir("/proc");
     struct dirent *entry;
@@ -150,7 +177,7 @@ int process_list_build(process_list_t *list)
     entry = readdir(proc_dir);
     while (entry != NULL) {
         if (entry->d_name[0] >= '0' && entry->d_name[0] <= '9')
-            process_entry(entry, list);
+            process_entry(entry, list, mem_total, uptime);
         entry = readdir(proc_dir);
     }
     closedir(proc_dir);
@@ -158,10 +185,11 @@ int process_list_build(process_list_t *list)
     return SUCCESS_CODE;
 }
 
-int process_list_refresh(process_list_t *list)
+int process_list_refresh(process_list_t *list, unsigned long mem_total,
+    unsigned long uptime)
 {
     if (!list)
         return ERROR_CODE;
     process_list_clear(list);
-    return process_list_build(list);
+    return process_list_build(list, mem_total, uptime);
 }
