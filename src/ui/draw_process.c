@@ -52,7 +52,7 @@ static void print_process_line(process_node_t *node, char *virt, char *cmd)
         node->proc.mem_percent, ts / 60, ts % 60, cmd);
 }
 
-void display_processes(process_list_t *list)
+void display_processes(process_list_t *list, const char *username)
 {
     process_node_t *current = list->head;
     int max_y;
@@ -65,6 +65,10 @@ void display_processes(process_list_t *list)
     getmaxyx(stdscr, max_y, max_x);
     cmd_w = (max_x - 76 < 10) ? 10 : max_x - 76;
     while (current != NULL && getcury(stdscr) < max_y - 1) {
+        if (username && strcmp(current->proc.user, username) != 0) {
+            current = current->next;
+            continue;
+        }
         snprintf(cmd_buf, cmd_w > 255 ? 255 : cmd_w, "%s",
             get_short_command(current->proc.command, short_cmd));
         print_process_line(current, virt_str, cmd_buf);

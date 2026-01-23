@@ -12,7 +12,8 @@
 
 struct tm;
 
-void init_ncurses(int delay);
-int ui_render_frame(info_t *info, struct tm *timeinfo, const char *uptime_str);
+void init_ncurses(float delay);
+int ui_render_frame(info_t *info, struct tm *timeinfo, const char *uptime_str,
+    const char *username);
 
 #endif // !UI_H_

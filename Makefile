@@ -15,7 +15,6 @@ SRCS = $(SRCS_DIR)/cli/parse_args.c \
 	   $(SRCS_DIR)/core/system.c \
 	   $(SRCS_DIR)/core/process.c \
 	   $(SRCS_DIR)/core/users.c \
-	   $(SRCS_DIR)/frame.c \
 	   $(SRCS_DIR)/main.c \
 	   $(SRCS_DIR)/my_top.c \
 	   $(SRCS_DIR)/procfs/read_system.c \
@@ -27,7 +26,6 @@ SRCS = $(SRCS_DIR)/cli/parse_args.c \
 	   $(SRCS_DIR)/ui/draw.c \
 	   $(SRCS_DIR)/ui/draw_process.c \
 	   $(SRCS_DIR)/ui/ui.c \
-	   $(SRCS_DIR)/username.c \
 	   $(SRCS_DIR)/util/time.c
 
 OBJS_DIR = obj

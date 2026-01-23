@@ -9,6 +9,7 @@
 #include "../../include/cli.h"
 #include "../../include/my.h"
 #include <stdio.h>
+#include <stdlib.h>
 #include <stdbool.h>
 
 static int handle_flag(char flag, char *next, config_t *cfg, bool *show_help)
@@ -18,8 +19,8 @@ static int handle_flag(char flag, char *next, config_t *cfg, bool *show_help)
     if (flag == 'U' && next)
         cfg->username = next;
     if (flag == 'd' && next) {
-        cfg->delay = my_getnbr(next);
-        if (cfg->delay <= 0)
+        cfg->delay = atof(next);
+        if (cfg->delay <= 0.0)
             return ERROR_CODE;
     }
     if (flag == 'n' && next) {

@@ -9,7 +9,7 @@
     #define CLI_H_
 
 typedef struct config_s {
-    int delay;
+    float delay;
     char *username;
     int max_frames;
 } config_t;

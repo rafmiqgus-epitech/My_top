@@ -22,7 +22,7 @@ static void print_usage(void)
 
 int main(int argc, char **argv)
 {
-    config_t cfg = { .delay = 3, .max_frames = 0, .username = NULL};
+    config_t cfg = { .delay = 3.0, .max_frames = 0, .username = NULL};
     parse_status_t st = parse_args(argc, argv, &cfg);
 
     if (st == PARSE_ERROR)

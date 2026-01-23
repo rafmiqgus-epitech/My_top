@@ -78,7 +78,8 @@ static void display_process_header(void)
     printw("\n");
 }
 
-int display_info(info_t *info, struct tm *timeinfo, const char *uptime_str)
+int display_info(info_t *info, struct tm *timeinfo, const char *uptime_str,
+    const char *username)
 {
     display_header(info, timeinfo, (char *)uptime_str);
     display_tasks(info);
@@ -86,6 +87,6 @@ int display_info(info_t *info, struct tm *timeinfo, const char *uptime_str)
     display_meminfo(info);
     display_swapinfo(info);
     display_process_header();
-    display_processes(&info->process_list);
+    display_processes(&info->process_list, username);
     return SUCCESS_CODE;
 }
